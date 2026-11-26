@@ -47,7 +47,8 @@ def create_ran_enemy(type):
             'max_dmg': 2,
             'crit_chance': 10,
             'crit_mult': 1.3,
-            'speed': 2
+            'speed': 2,
+            'rush': 1
         }
     elif type == 'troll':
         enemy = {
