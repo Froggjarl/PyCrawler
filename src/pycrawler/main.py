@@ -23,6 +23,7 @@ def main(): # Battle Logic
     player_skip = 0
     spd_counter = 0
 
+
     clear_all()
 
     print(f"""
@@ -64,11 +65,12 @@ Version: {pkg_version}
         #print_enemy(enemy)
 
         while player['current_hp'] > 0 and enemy_defeated == False:
-            if enemy['speed'] > player['speed']:
+            if enemy['speed'] > player['speed'] and enemy_skip == 0 and enemy['rush'] >= 1:
                 print(f"\nThe {enemy['name']} is quick, so it attacked first!")
                 enemy_damage = round((enemy_attack(enemy)))
                 player['current_hp'] -= round((enemy_damage - (enemy_damage * player['armour'])))
                 print(f"\n{enemy['name']} dealt {enemy_damage} damage to {player['name']}!")
+                enemy['rush'] -= 1
 
             print(f'\nHP: {player['current_hp']}/{player['max_hp']}')
             print(f'MP: {'/' * player['mp']}')
@@ -166,7 +168,6 @@ Version: {pkg_version}
         clear_all()
         print(f"\n{player['name']} has been defeated by a {enemy['name']}! Game Over.")
         print(f"Final score: {score}")
-
 
 if __name__ == "__main__":
     main()
