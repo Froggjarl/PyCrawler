@@ -1,6 +1,11 @@
 from pathlib import Path
 import os
 
+def bold(text):
+    bold_start = '\033[1m'
+    bold_end = '\033[0m'
+    return f"{bold_start}{text}{bold_end}"
+
 gob_path = Path(__file__).parent / "assets" / "enemies" / "gob.txt"
 wiz_path = Path(__file__).parent / "assets" / "enemies" / "wizard.txt"
 slime_path = Path(__file__).parent / "assets" / "enemies" / "slime.txt"
