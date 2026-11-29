@@ -7,7 +7,7 @@ def create_ran_enemy(type):
 
     if type == 'slime':
         enemy = {
-            'name': '\033[1m'+'Slime'+'\033[0m',
+            'name': 'Slime',
             'max_hp': 7,
             'current_hp': 7,
             'min_dmg': 1,
@@ -18,7 +18,7 @@ def create_ran_enemy(type):
         }
     elif type == 'goblin':
         enemy = {
-            'name': '\033[1m'+'Goblin'+'\033[0m',
+            'name': 'Goblin',
             'max_hp': 10,
             'current_hp': 10,
             'min_dmg': 2,
@@ -29,7 +29,7 @@ def create_ran_enemy(type):
         }
     elif type == 'wizard':
         enemy = {
-            'name': '\033[1m'+'Wizard'+'\033[0m',
+            'name': 'Wizard',
             'max_hp': 8,
             'current_hp': 8,
             'min_dmg': 3,
@@ -40,7 +40,7 @@ def create_ran_enemy(type):
         }
     elif type == 'goober':
         enemy = {
-            'name': '\033[1m'+'Goober'+'\033[0m',
+            'name': 'Goober',
             'max_hp': 5,
             'current_hp': 5,
             'min_dmg': 1,
@@ -52,7 +52,7 @@ def create_ran_enemy(type):
         }
     elif type == 'troll':
         enemy = {
-            'name': '\033[1m'+'Troll'+'\033[0m',
+            'name': 'Troll',
             'max_hp': 12,
             'current_hp': 12,
             'min_dmg': 4,
