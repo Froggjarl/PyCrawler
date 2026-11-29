@@ -10,7 +10,7 @@ from .enemies import enemy_attack
 from .enemies import enemy_types
 from .loot import gen_loot
 from .loot import loot_table
-#from print_graphics import print_enemy
+from .print_graphics import bold
 from .print_graphics import clear_all
 
 def main(): # Battle Logic
@@ -60,16 +60,16 @@ Version: {pkg_version}
         enemy = create_ran_enemy(random.choice(enemy_types))
         spd_counter = 0
 
-        print(f"{player['name']} encountered a {enemy['name']}!")
+        print(f"{player['name']} encountered a {bold(enemy['name'])}!")
 
         #print_enemy(enemy)
 
         while player['current_hp'] > 0 and enemy_defeated == False:
             if enemy['speed'] > player['speed'] and enemy_skip == 0 and enemy['rush'] >= 1:
-                print(f"\nThe {enemy['name']} is quick, so it attacked first!")
+                print(f"\nThe {bold(enemy['name'])} is quick, so it attacked first!")
                 enemy_damage = round((enemy_attack(enemy)))
                 player['current_hp'] -= round((enemy_damage - (enemy_damage * player['armour'])))
-                print(f"\n{enemy['name']} dealt {enemy_damage} damage to {player['name']}!")
+                print(f"\n{bold(enemy['name'])} dealt {enemy_damage} damage to {player['name']}!")
                 enemy['rush'] -= 1
 
             print(f'\nHP: {player['current_hp']}/{player['max_hp']}')
@@ -85,7 +85,7 @@ Version: {pkg_version}
             if player_act == '1':
                 player_damage = player_attack(player)
                 enemy['current_hp'] -= player_damage
-                print(f"\n{player['name']} dealt {player_damage} damage to {enemy['name']}! {enemy['name']} has {enemy['current_hp']} HP left.")
+                print(f"\n{player['name']} dealt {player_damage} damage to {bold(enemy['name'])}! {bold(enemy['name'])} has {enemy['current_hp']} HP left.")
 
             if player_act == '2':
                 if player['mp'] <= 0:
@@ -95,7 +95,7 @@ Version: {pkg_version}
                     player['mp'] -= 1
                     player_damage = player_fireball(player)
                     enemy['current_hp'] -= player_damage
-                    print(f"\n{player['name']} cast Fireball and dealt {player_damage} damage to {enemy['name']}! {enemy['name']} has {enemy['current_hp']} HP left.")
+                    print(f"\n{player['name']} cast Fireball and dealt {player_damage} damage to {bold(enemy['name'])}! {bold(enemy['name'])} has {enemy['current_hp']} HP left.")
 
             if player_act == '3':
                 if player['mp'] < 1:
@@ -119,20 +119,20 @@ Version: {pkg_version}
                 if player['act_item'] == 'Flashbang':
                     enemy_skip = 2
                     player['act_item'] = None
-                    print(f"\n{player['name']} used a Flashbang! {enemy['name']} is stunned.")
+                    print(f"\n{player['name']} used a Flashbang! {bold(enemy['name'])} is stunned.")
 
                 elif player['act_item'] == 'Uber Bomb':
                     enemy['current_hp'] = 0
                     player['current_hp'] -= 1
                     player['act_item'] = None
-                    uber_bomb = f"{player['name']} used the Uber Bomb! {enemy['name']} was annihilated, but it was pretty big, so {player['name']} was hurt a bit too.\n"
+                    uber_bomb = f"{player['name']} used the Uber Bomb! {bold(enemy['name'])} was annihilated, but it was pretty big, so {player['name']} was hurt a bit too.\n"
                 else:
                     print("\nYou don't have an item to use!")
                     continue
                 
             if enemy['current_hp'] <= 0:
                 clear_all()
-                print(f"\n{enemy['name']} has been defeated!\n")
+                print(f"\n{bold(enemy['name'])} has been defeated!\n")
                 score += 1
                 xp += 1
                 enemy_defeated = True
@@ -140,7 +140,7 @@ Version: {pkg_version}
 
             if enemy_skip > 0:
                 enemy_skip -= 1
-                print(f"\n{enemy['name']}'s turn was skipped!")
+                print(f"\n{bold(enemy['name'])}'s turn was skipped!")
                 continue
 
             if enemy['speed'] < player['speed']:
@@ -149,15 +149,15 @@ Version: {pkg_version}
                 if spd_counter >= player['speed']:
                     enemy_damage = round((enemy_attack(enemy)))
                     player['current_hp'] -= round((enemy_damage - (enemy_damage * player['armour'])))
-                    print(f"\n{enemy['name']} dealt {enemy_damage} damage to {player['name']}!")
+                    print(f"\n{bold(enemy['name'])} dealt {enemy_damage} damage to {player['name']}!")
                     spd_counter -= player['speed']
                 else:
-                    print(f"{enemy['name']} is preparing an attack!")
+                    print(f"{bold(enemy['name'])} is preparing an attack!")
 
             else:
                 enemy_damage = round((enemy_attack(enemy)))
                 player['current_hp'] -= round((enemy_damage - (enemy_damage * player['armour'])))
-                print(f"\n{enemy['name']} dealt {enemy_damage} damage to {player['name']}!")
+                print(f"\n{bold(enemy['name'])} dealt {enemy_damage} damage to {player['name']}!")
                 
                 
 
@@ -166,7 +166,7 @@ Version: {pkg_version}
 
     if player['current_hp'] <= 0:
         clear_all()
-        print(f"\n{player['name']} has been defeated by a {enemy['name']}! Game Over.")
+        print(f"\n{player['name']} has been defeated by a {bold(enemy['name'])}! Game Over.")
         print(f"Final score: {score}")
 
 if __name__ == "__main__":
